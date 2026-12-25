@@ -1,0 +1,13 @@
+partdown 3
+part "Hot water pipe" {
+  use saddle = part("saddle.part")
+  bought
+  designation "Your geyser's own hot outlet, here a 1/2 inch steel nipple. Not part of the kit"
+  material "304 stainless"
+  color "#c3c8cc"
+  // rough: a plain tube that stands for the pipe at home
+  let d = saddle.pipe_d
+  sketch plan on xy { ring = circle(d: d) - circle(d: d - 5 mm) }
+  tube = extrude(plan, 110 mm)
+  frame middle = place(origin: [0, 0, 50 mm], z: [0, 0, 1])
+}

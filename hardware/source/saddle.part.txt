@@ -1,0 +1,48 @@
+partdown 3
+part "Pipe saddle" {
+  material "ASA"
+  color "#d9773f"
+  made by print(walls: 4, infill: 25)
+  // why: PETG and PLA go soft at the heat of a geyser's pipe
+  or made by print(process: "SLS"), material "PA12"
+
+  param pipe_d = 21.3 mm in 15..28 mm "Pipe outside diameter, for the picture only"
+  param probe_d = 6 mm in 5..7 mm "Probe tip diameter"
+  param foam = 3 mm in 2..5 mm "Foam strip behind the probe"
+  let half_w = 12 mm
+  let top_z = 16 mm
+  // Bottom line of the V that the pipe lies in. The foam is squeezed to about 2 mm, so it presses the probe to the pipe.
+  let vee_z = 4 mm + probe_d + foam - 2.6 mm
+  let slope = 60 deg
+
+  // Block that the pipe is strapped to
+  sketch block_plan on xy { outline = rect(50 mm, 2 * half_w, corner: 3 mm) }
+  block = extrude(block_plan, top_z)
+  // Tongue that the cable is tied to, so that a pull does not reach the probe
+  sketch tongue_plan on xy { tongue = rect(20 mm, 14 mm, center: [31 mm, 0], corner: 3 mm) }
+  tongue = extrude(tongue_plan, 4 mm)
+  // Wide V that centres pipes of 15 to 28 mm
+  sketch vee_plan on yz { vee = polygon([[0, vee_z], [20 mm * tan(slope), vee_z + 20 mm], [-20 mm * tan(slope), vee_z + 20 mm]]) }
+  vee = cut(vee_plan)
+  // Channel for the foam and the probe. It is closed at one end, so that the probe cannot slide out there
+  sketch channel_plan on block.top { channel = rect(50 mm, probe_d + 0.6 mm, center: [2.5 mm, 0]) }
+  channel = cut(channel_plan, depth: top_z - 4 mm)
+  // Grooves that keep the two straps in place
+  let straps = [-14 mm, 14 mm]
+  sketch under_plan on block.bottom { grooves = repeat(rect(5.4 mm, 40 mm), at: [[straps[0], 0], [straps[1], 0]]) }
+  under_grooves = cut(under_plan, depth: 1.6 mm)
+  sketch side_plan on xy(0) { grooves = repeat(rect(5.4 mm, 4 mm), at: [[straps[0], half_w + 0.8 mm], [straps[1], half_w + 0.8 mm], [straps[0], -half_w - 0.8 mm], [straps[1], -half_w - 0.8 mm]]) }
+  side_grooves = cut(side_plan)
+  // Slots for the small cable tie round the cable
+  sketch slots_plan on tongue.top { slots = repeat(rect(3.2 mm, 2 mm), at: [[35 mm, 4.2 mm], [35 mm, -4.2 mm]]) }
+  cable_slots = cut(slots_plan)
+
+  // Where the pipe and the probe come to lie
+  let pipe_z = vee_z + pipe_d / 2 / sin(slope)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame pipe_seat = place(origin: [0, 0, pipe_z], z: [1, 0, 0])
+  frame probe_seat = place(origin: [2.6 mm, 0, pipe_z - pipe_d / 2 - probe_d / 2], z: [1, 0, 0])
+  frame strap_1 = place(origin: [straps[0], 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame strap_2 = place(origin: [straps[1], 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame print_bed = place(block.bottom, at: [0, 0])
+}
