@@ -101,19 +101,25 @@ The foam is squeezed by about 1 mm, so bending this little should not take the p
 
 ## Wiring
 
-![Wiring diagram with every part named](docs/images/wiring.png)
+**Cut one pin first.** By Seeed's own board files, the radio board has a 10 kΩ resistor from D0 to 3V3 and a small button from D0 to GND. The probe also works with them, but pressing that button cuts off its reading.
+
+1. Before you join the two boards, cut the XIAO's D0 pin flush with its black strip, so that it can't enter the radio board. D0 is the first pin on the left with the USB socket at the top. If the strip isn't soldered yet, pull that one pin out of it instead.
+2. Join the boards. Then check with a meter, with no battery, no USB and nothing else on D0: it must not show about 10 kΩ between D0 and 3V3.
+3. Solder the wires for D0 to the XIAO itself. With the 4.7 kΩ resistor in place, the meter then shows about 4.7 kΩ.
+
+![Wiring diagram with every part named, and the D0 pin marked as cut](docs/images/wiring.png)
 
 | From | To |
 |---|---|
 | Battery pack +, − | XIAO BAT+, BAT− pads |
 | Probe, red | 3V3 |
 | Probe, black | GND |
-| Probe, yellow | D0 |
+| Probe, yellow | D0, on the XIAO itself |
 | 4.7 kΩ resistor | Between D0 and 3V3 |
 | Buzzer board VCC, GND | 3V3, GND |
 | Buzzer board I/O | D6 |
 
-The radio board uses D1 to D5 and D8 to D10, so leave those free. D7 is free too. The BAT pads are under the XIAO: solder that lead before the radio board covers them.
+The radio board uses D1 to D5 and D8 to D10, so leave those free. D7 is free too. The BAT pads are under the XIAO: solder that lead before you join the boards.
 
 ## Loading the firmware
 
@@ -138,7 +144,7 @@ First load the firmware and try everything on the table. Put the probe in a cup 
 1. Glue the spring half of the contacts into the case's tower, with its wires led out through the opening.
 2. Bring the probe's cable in through the hole. Put a cable tie round it just inside the wall, so that it cannot be pulled out.
 3. Stick in the buzzer board with foam tape, facing up toward the slots in the lid.
-4. Solder everything as in the wiring diagram, insulate every joint, and stick in the radio. Keep the antenna flat along a side wall. Screw on the lid.
+4. Cut the D0 pin and check it as described under [Wiring](#wiring). Solder everything as in the diagram, insulate every joint, and stick in the radio. Keep the antenna flat along a side wall. Screw on the lid.
 5. Wire the pack: cell red to B+, black to B−, OUT+ and OUT− to the flat half of the contacts. Keep the cell's bare wires apart all the time, and do not solder onto the cell itself.
 6. **Before you glue the pack's contacts, check with a meter that plus meets plus, and that the magnets attract.** Let this half find its place on the other one, and then glue it. Screw on the pack's cover.
 7. Put the pack's two tabs into the slots, and press the other end down until it clicks. The sensor beeps once.
