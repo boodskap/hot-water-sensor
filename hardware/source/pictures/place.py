@@ -10,7 +10,7 @@ import json
 import sys
 
 BOX = [[-1, 0, 0, 125], [0, 0, -1, 13], [0, -1, 0, 28]]     # new x, y, z from the old x, y, z and 1
-PIPE = [[0, 0, -1, 22.7], [0, -1, 0, -34], [-1, 0, 0, 0]]
+PIPE = [[0, 0, -1, 25.7], [0, -1, 0, -34], [-1, 0, 0, 0]]
 ON_PIPE = ("saddle", "probe", "pipe", "strap_1", "strap_2")
 
 model = json.load(open(sys.argv[1], encoding="utf-8"))

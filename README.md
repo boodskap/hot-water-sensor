@@ -50,7 +50,7 @@ The pictures are drawn from the 3D model. Small details on the bought boards are
 
 ## Parts and cost
 
-About **₹2,500** for one sensor, before delivery. The electronics' prices were on Indian shops' pages in December 2026, and those marked "est." are our estimates. The home receiver is separate and costs about ₹3,100. One receiver serves all your sensors.
+About **₹2,650** for one sensor, before delivery. The electronics' prices were on Indian shops' pages in December 2026, and those marked "est." are our estimates. The home receiver is separate and costs about ₹3,100. One receiver serves all your sensors.
 
 | Part | About ₹ |
 |---|---|
@@ -62,8 +62,9 @@ About **₹2,500** for one sensor, before delivery. The electronics' prices were
 | Magnetic spring contact pair, 2-pin ([Probots](https://probots.co.in/2p-magnetic-spring-loaded-pogo-pin-male-female-connector-socket-2-54-mm-pitch-dip.html)) | 149 |
 | Resistor 4.7 kΩ | 2 (est.) |
 | M2.5 × 8 mm screws: 3 pan head, 4 countersunk | 30 (est.) |
-| About 65 g of PETG or ASA for the case, and 10 g of ASA for the saddle | 100 (est.) |
-| 2 cable ties 4.8 × 200 mm, heat-stabilised nylon or stainless steel; EPDM foam strip 3 × 6 mm, as for sealing doors; 15 cm of foam pipe sleeve | 100 (est.) |
+| About 65 g of PETG or ASA for the case | 90 (est.) |
+| About 21 g of polycarbonate (PC) for the saddle, at about ₹7,400 for a 1 kg spool ([Tanotis](https://www.tanotis.com/products/polymaker-1-75mm-polylite-pc-filament-1kg-transparent)). For a single saddle, a printing service costs less than a spool | 155 (est.) |
+| 2 cable ties 4.8 × 200 mm, heat-stabilised nylon; EPDM foam strip 3 × 6 mm, as for sealing doors; 15 cm of foam pipe sleeve | 100 (est.) |
 | Wire, heat-shrink tube, mounting tape, small cable ties, epoxy | 170 (est.) |
 
 ## Printing
@@ -71,17 +72,32 @@ About **₹2,500** for one sensor, before delivery. The electronics' prices were
 > [!TIP]
 > Measure the spring contacts, the charger board and the battery cell before you print. Their sellers do not state every size. If yours differ, change `contact_l` and `contact_w` in [`case.part.txt`](hardware/source/case.part.txt) and `board_l` in [`pack.part.txt`](hardware/source/pack.part.txt). The pack is made for a cell of 50 × 34 × 10 mm and leaves about 2 mm above it, because these cells vary and swell a little with age. Do not press in a larger one.
 
-Use 4 walls and 0.2 mm layers. Nothing needs supports, and the files already lie the right way up.
+Use 0.2 mm layers, and 4 walls for the case and the pack. **Print the saddle solid**, with 6 walls and 100% infill. Nothing needs supports, and the files already lie the right way up. The saddle stands on its closed end, so give it a brim.
 
 | File in [`hardware/stl`](hardware/stl) | Copies | Material |
 |---|---|---|
-| `pipe_saddle.stl` | 1 | **ASA** (or ABS). PETG starts to soften at about 75 to 85 °C and PLA far below that, which is too close to a geyser's pipe |
+| `pipe_saddle.stl` | 1 | **Polycarbonate (PC)** only, and not a blend such as PC with PETG or ABS. It needs a printer with a hot nozzle and a closed chamber. See [why](#strength-of-the-saddle) |
 | `case.stl`, `lid.stl` | 1 each | PETG or ASA |
 | `pack_shell.stl`, `pack_cover.stl` | 1 each, and 1 more of each for a spare pack | PETG or ASA |
 
-There is one print plate for each material, [`plate_1_petg_case.3mf`](hardware/plate_1_petg_case.3mf) and [`plate_2_asa_saddle.3mf`](hardware/plate_2_asa_saddle.3mf). [`hot_water_sensor.step`](hardware/hot_water_sensor.step) is for changing the parts in a CAD program.
+There is one print plate for each material, [`plate_1_petg_case.3mf`](hardware/plate_1_petg_case.3mf) and [`plate_2_pc_saddle.3mf`](hardware/plate_2_pc_saddle.3mf). [`hot_water_sensor.step`](hardware/hot_water_sensor.step) is for changing the parts in a CAD program.
 
 The saddle is drawn for pipes of 15 to 28 mm outside diameter. That covers the usual ½ and ¾ inch pipes.
+
+### Strength of the saddle
+
+The ties pull on the saddle day and night, and the pipe is hot. Heat and a lasting pull together weaken plastic far more than either alone. Our first saddle, in ASA with a flat back, failed this check with a factor of only 0.2 to 0.3. So the saddle is now thicker, has a round back that spreads the pull, and is made of polycarbonate.
+
+These are computer simulations and not tests of a real part. A factor of 1 is the limit, and we aim for at least 2. The pull is our assumption: 50 N, about 5 kg, in each tie.
+
+| Case | Pipe | Heat and time | Factor | Bends by |
+|---|---|---|---|---|
+| Ties stay tight | 15 mm | 75 °C for ten years | 3.2 | 0.09 mm |
+| Ties stay tight | 21 mm | 75 °C for ten years | 7.4 | 0.03 mm |
+| Ties stay tight | 28 mm | 75 °C for ten years | 7.4 | 0.01 mm |
+| Thermostat fails | 15 mm | 95 °C for 8 hours | 5.0 | 0.07 mm |
+
+The foam is squeezed by about 1 mm, so bending this little should not take the probe off the pipe. The program had no measurements of polycarbonate this hot for this long and extrapolated them. In its worst case about half of these factors are left, which is below our aim for the 15 mm pipe. It does not cover steam, chemicals or a bad print. The same shape in ASA only reached 0.5 to 1, so do not swap the plastic.
 
 ## Wiring
 
@@ -143,7 +159,7 @@ First load the firmware and try everything on the table. Put the probe in a cup 
    ![Section through the saddle: the pipe lies in the V, and the probe touches it from below](docs/images/saddle_section.png)
 
    The space below the probe in this picture is for the foam. It presses the probe to the pipe, whatever the pipe's size.
-3. **Strap it on** with the two large cable ties in their grooves, tight enough that it does not turn. Let the cable leave downward.
+3. **Strap it on** with the two large cable ties in their grooves. Pull them snug by hand, just until it does not turn. Do not use a tie gun or pliers, and do not use steel ties, which can pull much harder than the saddle was checked for. Let the cable leave downward.
 4. **Close the foam sleeve** over the saddle and the pipe, and tape it shut. Without it, the probe also feels the air of the room.
 5. **Mount the sensor in a dry place.** The case is not waterproof. Outside the bathroom is best, with a 3 m probe. Otherwise put it high up, far from the shower, and expect damp air to shorten its life. Turn it so that the cable leaves downward and hangs in a loop, and water drips off instead of running in.
 
@@ -219,7 +235,7 @@ The sensor does not watch anything while the pack is out, and starts its count a
 - **You have to hear it.** The beeper is small. The receiver needs mains power, and Boodskap also your internet.
 - **Radio.** A geyser's steel tank blocks radio. Do not mount the sensor behind it.
 - **Accuracy.** The DS18B20's maker states ±0.5 °C from −10 to 85 °C for the chip. On a pipe the error is larger, and we have not measured it. Many probes sold cheaply hold copies of the chip.
-- **Ageing.** Look at the ties and the foam every few months. Ordinary nylon gets brittle in the heat.
+- **Ageing.** Look at the saddle, the ties and the foam every few months, and replace the saddle if it is bent, cloudy or cracked. Ordinary nylon gets brittle in the heat. Hot damp air and some oils, thread sealants and soft PVC can crack polycarbonate, so keep those off it.
 - **Battery.** Do not use a swollen, dented or unprotected cell, and keep the case dry and away from the hot pipe.
 - **Privacy.** The readings tell when somebody is at home and bathes. Reports to the home receiver are signed, so they cannot be forged without your key, but they are not encrypted. LoRaWAN encrypts them.
 - **Radio rules.** The home link uses 865.4 MHz, in India's licence-exempt 865 to 868 MHz band. Other countries have other rules.
@@ -228,7 +244,7 @@ The sensor does not watch anything while the pack is out, and starts its count a
 
 This repository is meant as a starting point for a company that wants to develop it further.
 
-**Untested so far:** the printed fits and the latch, how closely the pipe follows the tank on real geysers, how long it stays hot after switching off, the first values of 45 °C and two hours, how the saddle, ties and foam age on a hot pipe, the radio range from a bathroom, and the real battery life.
+**Untested so far:** the printed fits and the latch, how closely the pipe follows the tank on real geysers, how long it stays hot after switching off, the first values of 45 °C and two hours, how the saddle, ties and foam age on a hot pipe, how hard a tie really pulls and how much of that lasts, the radio range from a bathroom, and the real battery life.
 
 **What to improve**
 

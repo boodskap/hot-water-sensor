@@ -1,0 +1,107 @@
+{
+ "title": "Ties pulled tight",
+ "format": "5.158",
+ "target": 2,
+ "body": "saddle",
+ "inputs": [
+  "saddle.back_r",
+  "saddle.groove",
+  "saddle.floor"
+ ],
+ "partMaterial": "PC",
+ "madeFor": {
+  "loads": "source=d5ng2j22166136261;axis=z;parts=1q0u4,1,0 3iv3f,1,0 3pyn6,1,0 3xg6c,1,1 4w1e5,1,0 bo0cc,1,1 bpv4o,1,0 i603r,1,0 nk2mj,1,0 p1bpw,2,2 rvjac,1,0;3xg6c:contact=-25,41,-25,41 -14,14,-10.6,10.6 0,19,15.1,19;bo0cc:contact=-25,41,-22.4,27.6 -14,14,-3,3 0,19,9.1,15;p1bpw:contact=-25,41,-16.4,11.6,-11.6,16.4 -14,14,-14,-14,14,14 0,19,0,0,19,19;3xg6c:material=304 stainless;saddle.back_r @ saddle.back_r:mm1:14 @ saddle.back_r=14;saddle.groove @ saddle.groove:mm1:1.2 @ saddle.groove=1.2;saddle.floor @ saddle.floor:mm1:7 @ saddle.floor=7;p1bpw:layout=2100,14,0,0,18.8,66,28,19;#=idl89f",
+  "touches": "0=1;0:bo0cc=0.47;0:3xg6c=1;0:p1bpw=0.26;1=1;1:bo0cc=0.46;1:3xg6c=1;1:p1bpw=0.28;2=0;3=1;3:p1bpw=1;4=1;4:p1bpw=1;5=1;5:p1bpw=1;6=1;6:p1bpw=1;7=1;7:p1bpw=1;8=1;8:p1bpw=1",
+  "strength": "formed=",
+  "answer": "source=d5ng2j22166136261;axis=z;solid=4174867126;strength=1089740904;up=[0,0,1];asked=4256247655;seconds=36",
+  "edges": "1vyqz9d=y 2.75~4.75 0~9.7 near min0:3.3 max:9.7|channel flat [0,-1,0] from [-22.5,3.3,8] to [25,3.3,15.31] 0t7z-lpm3-100-@6kr4;bompws=y -4.75~-2.75 -9.7~0 near min0:-3.3 min:-9.7|channel flat [0,1,0] from [-22.5,-3.3,8] to [25,-3.3,15.31] 0t7z-lpm3-100-@aksf;2q27dd=y -1~1 -14~14 middle min:-14 max:14,z 12.4~13.4 0~19 median min0:13.4 min:0|vee flat [0,-0.5,0.87] from [-25,0,13.4] to [25,9.7,19] 0t7z-lpm3-78-@yke3;1grsnt9=x -14~-14 -16.7~-11.3 middle min:-16.7 max:-11.3,y 12.22~12.22 -12.79~12.79 near max:12.79 min0:3.3,z 17.8~17.8 1.2~19 near max:19 min1:13.4|channel flat [0,-1,0] from [-22.5,3.3,8] to [25,3.3,15.31] 0t7z-lpm3-100-@6kr4|vee flat [0,-0.5,0.87] from [-25,0,13.4] to [25,9.7,19] 0t7z-lpm3-78-@yke3;1uf1foq=x -14~-14 -16.7~-11.3 middle min:-16.7 max:-11.3,y -12.22~-12.22 -12.79~12.79 near min:-12.79 min0:-3.3,z 17.8~17.8 1.2~19 near max:19 min1:13.4|channel flat [0,1,0] from [-22.5,-3.3,8] to [25,-3.3,15.31] 0t7z-lpm3-100-@aksf|vee flat [0,0.5,0.87] from [-25,-9.7,13.4] to [25,0,19] 0t7z-lpm3-78-@pb5x;muzbk7=x 14~14 11.3~16.7 middle min:11.3 max:16.7,y 12.22~12.22 -12.79~12.79 near max:12.79 min0:3.3,z 17.8~17.8 1.2~19 near max:19 min1:13.4|channel flat [0,-1,0] from [-22.5,3.3,8] to [25,3.3,15.31] 0t7z-lpm3-100-@6kr4|vee flat [0,-0.5,0.87] from [-25,0,13.4] to [25,9.7,19] 0t7z-lpm3-78-@yke3;16bn1cg=x 14~14 11.3~16.7 middle min:11.3 max:16.7,y -12.22~-12.22 -12.79~12.79 near min:-12.79 min0:-3.3,z 17.8~17.8 1.2~19 near max:19 min1:13.4|channel flat [0,1,0] from [-22.5,-3.3,8] to [25,-3.3,15.31] 0t7z-lpm3-100-@aksf|vee flat [0,0.5,0.87] from [-25,-9.7,13.4] to [25,0,19] 0t7z-lpm3-78-@pb5x"
+ },
+ "partBox": [
+  [-25,-14,0],
+  [41,14,19]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,0],
+ "loadDuration": 0,
+ "temperature": "40 °C",
+ "clamps": [
+  {
+   "name": "Pipe, one side",
+   "faces": [
+    "vee flat [0,-0.5,0.87] from [-25,0,13.4] to [25,9.7,19] 0t7z-lpm3-78-@yke3"
+   ],
+   "rests": true,
+   "between": {
+    "y": ["2.75 mm","4.75 mm"]
+   }
+  },
+  {
+   "name": "Pipe, other side",
+   "faces": [
+    "vee flat [0,0.5,0.87] from [-25,-9.7,13.4] to [25,0,19] 0t7z-lpm3-78-@pb5x"
+   ],
+   "rests": true,
+   "between": {
+    "y": ["-4.75 mm","-2.75 mm"]
+   }
+  },
+  {
+   "name": "End, against sliding",
+   "faces": [
+    "block flat [-1,0,0] from [-25,-14,0] to [-25,14,19] 0t7z-lpm3-73-@lbxk"
+   ],
+   "between": {
+    "y": ["-1 mm","1 mm"],
+    "z": ["12.4 mm","13.4 mm"]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "Tie 1",
+   "faces": [
+    "groove_1 convex [-1,0,0] from [-16.7,-12.79,1.2] to [-11.3,12.79,19] 0t7z-lpm3-60-@6ah5"
+   ],
+   "pressure": "1.4468 MPa"
+  },
+  {
+   "name": "Tie 2",
+   "faces": [
+    "groove_2 convex [-1,0,0] from [11.3,-12.79,1.2] to [16.7,12.79,19] 0t7z-lpm3-60-@4k3t"
+   ],
+   "pressure": "1.4468 MPa"
+  },
+  {
+   "name": "Tie 1, left lip",
+   "faces": [
+    "groove_1 convex [-1,0,0] from [-16.7,-12.79,1.2] to [-11.3,12.79,19] 0t7z-lpm3-60-@6ah5"
+   ],
+   "spot": ["-14 mm","12.22 mm","17.8 mm"],
+   "force": [0,"-26.7 N","-16.7 N"]
+  },
+  {
+   "name": "Tie 1, right lip",
+   "faces": [
+    "groove_1 convex [-1,0,0] from [-16.7,-12.79,1.2] to [-11.3,12.79,19] 0t7z-lpm3-60-@6ah5"
+   ],
+   "spot": ["-14 mm","-12.22 mm","17.8 mm"],
+   "force": [0,"26.7 N","-16.7 N"]
+  },
+  {
+   "name": "Tie 2, left lip",
+   "faces": [
+    "groove_2 convex [-1,0,0] from [11.3,-12.79,1.2] to [16.7,12.79,19] 0t7z-lpm3-60-@4k3t"
+   ],
+   "spot": ["14 mm","12.22 mm","17.8 mm"],
+   "force": [0,"-26.7 N","-16.7 N"]
+  },
+  {
+   "name": "Tie 2, right lip",
+   "faces": [
+    "groove_2 convex [-1,0,0] from [11.3,-12.79,1.2] to [16.7,12.79,19] 0t7z-lpm3-60-@4k3t"
+   ],
+   "spot": ["14 mm","-12.22 mm","17.8 mm"],
+   "force": [0,"26.7 N","-16.7 N"]
+  }
+ ]
+}
