@@ -20,13 +20,13 @@ assembly "Hot water sensor" {
   frame hinge_case = place(origin: [-39 mm + slide * cos(lift), 0, 8 mm + slide * sin(lift)], z: [sin(0 deg - lift), 0, cos(lift)], x: [cos(lift), 0, sin(lift)])
   joint pack_in = fixed(hinge_case, pack.hinge, same_way: true)
   joint cover_on = fixed(pack.home, cover.home, same_way: true)
-  frame radio_at = place(origin: [20 mm, 56.2 mm, 2.2 mm], z: [0, 0, 1])
+  frame radio_at = place(origin: [20 mm, 58.4 mm, 2.2 mm], z: [0, 0, 1])
   joint radio_in = fixed(radio_at, radio.foot)
   joint cell_in = fixed(pack.cell_seat, cell.foot)
   joint charger_in = fixed(pack.board_seat, charger.foot)
 
-  // The buzzer board lies under the slots in the lid
-  frame buzzer_at = place(origin: [-12 mm, 51.5 mm, 2.2 mm], z: [0, 0, 1], x: [0, 1, 0])
+  // The buzzer board lies under the slots in the lid, taped onto the two posts
+  frame buzzer_at = place(origin: [-12 mm, 51.5 mm, 4.7 mm], z: [0, 0, 1], x: [0, 1, 0])
   joint buzzer_in = fixed(buzzer_at, buzzer.foot)
 
   // The saddle goes on the geyser's hot outlet. Here it stands in front, for show

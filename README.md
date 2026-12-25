@@ -50,7 +50,7 @@ The pictures are drawn from the 3D model. Small details on the bought boards are
 
 ## Parts and cost
 
-About **₹2,650** for one sensor, before delivery. The electronics' prices were on Indian shops' pages in December 2026, and those marked "est." are our estimates. The home receiver is separate and costs about ₹3,100. One receiver serves all your sensors.
+About **₹2,680** for one sensor wired by hand, before delivery. The electronics' prices were on Indian shops' pages in December 2026, and those marked "est." are our estimates. The home receiver is separate and costs about ₹3,100. One receiver serves all your sensors.
 
 | Part | About ₹ |
 |---|---|
@@ -62,6 +62,7 @@ About **₹2,650** for one sensor, before delivery. The electronics' prices were
 | Magnetic spring contact pair, 2-pin ([Probots](https://probots.co.in/2p-magnetic-spring-loaded-pogo-pin-male-female-connector-socket-2-54-mm-pitch-dip.html)) | 149 |
 | Resistor 4.7 kΩ | 2 (est.) |
 | M2.5 × 8 mm screws: 3 pan head, 4 countersunk | 30 (est.) |
+| Wall screws with plugs: 2 pan head 4 mm, 2 countersunk 3.5 mm | 30 (est.) |
 | About 65 g of PETG or ASA for the case | 90 (est.) |
 | About 21 g of polycarbonate (PC) for the saddle, at about ₹7,400 for a 1 kg spool ([Tanotis](https://www.tanotis.com/products/polymaker-1-75mm-polylite-pc-filament-1kg-transparent)). For a single saddle, a printing service costs less than a spool | 155 (est.) |
 | 2 cable ties 4.8 × 200 mm, heat-stabilised nylon; EPDM foam strip 3 × 6 mm, as for sealing doors; 15 cm of foam pipe sleeve | 100 (est.) |
@@ -101,7 +102,7 @@ The foam is squeezed by about 1 mm, so bending this little should not take the p
 
 ### Strength of the battery pack's latch
 
-Also simulated and not tested on a print: PETG at 40 °C, with the same aim of at least 2. The weakest place has a factor of 2.4 when the pack is pulled with 20 N, about 2 kg, and 2.1 when a thumb presses the latch. A poor print can break at such a pull, so press the latch to take the pack out and do not tear at it. Falls and wear are not covered.
+Also simulated and not tested on a print: PETG at 40 °C, with the same aim of at least 2. The weakest place we checked has a factor of about 2.3 when the pack is pulled with 20 N, about 2 kg, and 3.0 when a thumb presses the latch. A 20 N pull on the lid gives 8, with the case on all four wall screws. With only the two behind the pack, the floor can crack. A poor print can break at such a pull, so press the latch to take the pack out and do not tear at it. Falls and wear are not covered.
 
 ## Wiring
 
@@ -125,6 +126,44 @@ Also simulated and not tested on a print: PETG at 40 °C, with the same aim of a
 
 The radio board uses D1 to D5 and D8 to D10, so leave those free. D7 is free too. The BAT pads are under the XIAO: solder that lead before you join the boards.
 
+## Circuit board
+
+![Top and bottom of the circuit board](docs/images/pcb.png)
+
+![The board with the radio boards on it](docs/images/pcb_assembled.png)
+
+The board replaces the wiring above. The radio boards are the same bought ones, and the program does not change. No pin has to be cut either, because D0 is not joined to the radio board here.
+
+> [!IMPORTANT]
+> This board has been designed and checked on a computer only. Nobody has made or tested one. Have someone qualified review it before you order it.
+
+| File in [`hardware/pcb`](hardware/pcb) | What it is for |
+|---|---|
+| [`hot_water_sensor_gerbers.zip`](hardware/pcb/fabrication/hot_water_sensor_gerbers.zip) | For the board maker: 2 layers, 1.6 mm thick, lead-free finish |
+| [`…_parts_list.csv`](hardware/pcb/fabrication/hot_water_sensor_parts_list.csv), [`…_placement.csv`](hardware/pcb/fabrication/hot_water_sensor_placement.csv) | The parts and their places, if the maker solders the small ones |
+| [`…_schematic.pdf`](hardware/pcb/fabrication/hot_water_sensor_schematic.pdf), [`…_assembly_drawing.pdf`](hardware/pcb/fabrication/hot_water_sensor_assembly_drawing.pdf) | For the review and for soldering |
+| `hot_water_sensor.kicad_pro`, `.kicad_sch`, `.kicad_pcb` | The design itself, for KiCad 9 |
+
+It carries the 4.7 kΩ resistor, the buzzer with its transistor, and protection against a battery plugged in the wrong way round. The parts in the parts list replace the buzzer board and the loose resistor.
+
+**Soldering it**
+
+1. Solder the small flat parts first, or let the board maker do it. Then solder the plugs and the buzzer, with its + where the board says +.
+2. Put stiff wires through the two BAT holes, then set the XIAO on with its 14 pins and solder those wires to its BAT pads.
+3. Solder two rows of 7 pins for the radio board. It goes on **face down, with its button at the end marked BUTTON**, and never the other way round. Fit the antenna.
+4. Cut the pins below the board to 2 mm or less.
+5. With a meter, check that BAT+, 3V3 and 5V are not joined to GND.
+6. Power it from USB alone the first time and load the program. Then check plus and minus on the battery lead, unplug USB, and plug the battery in.
+
+| Plug | For |
+|---|---|
+| BATTERY, JST PH with 2 pins | Lead from the case's spring contacts. Plus and minus are marked. Shops wire these plugs both ways round |
+| PROBE, JST XH with 3 pins | 3V = red, D = yellow, G = black |
+
+**In the case,** the board lies on the three posts, held by M2 screws no longer than 5 mm. Screw the case to the wall first, because the board leaves little room at the two end screws.
+
+**Please measure before you order.** We could not confirm the height of the radio board's sockets (8.5 mm assumed), the thickness of the radio boards (1.2 mm assumed), your buzzer's pin spacing (7.6 mm assumed), and the pin order of the SS8550 transistor you get (1 base, 2 emitter, 3 collector).
+
 ## Loading the firmware
 
 The program loads from the Arduino IDE over USB-C. **Fit the antenna before you power the radio.**
@@ -141,17 +180,20 @@ One green blink means that the radio works, and five red ones that it does not. 
 
 ## Putting it together
 
+These steps are for the unit wired by hand. With the [circuit board](#circuit-board), leave out steps 3 and 4, and put the board in after the case is on the wall.
+
 First load the firmware and try everything on the table. Put the probe in a cup of hot water, above 50 °C: within about two minutes it should beep twice.
 
 ![Inside of the case: buzzer on the left, radio on the right, cable hole in the far wall](docs/images/inside.png)
 
 1. Glue the spring half of the contacts into the case's tower, with its wires led out through the opening.
 2. Bring the probe's cable in through the hole. Put a cable tie round it just inside the wall, so that it cannot be pulled out.
-3. Stick in the buzzer board with foam tape, facing up toward the slots in the lid.
-4. Cut the D0 pin and check it as described under [Wiring](#wiring). Solder everything as in the diagram, insulate every joint, and stick in the radio. Keep the antenna flat along a side wall. Screw on the lid.
+3. Stick the buzzer board onto the two small posts below the slots in the lid with foam tape, facing up.
+4. Cut the D0 pin and check it as described under [Wiring](#wiring). Solder everything as in the diagram, insulate every joint, and stick in the radio. Keep the antenna flat along a side wall.
 5. Wire the pack: cell red to B+, black to B−, OUT+ and OUT− to the flat half of the contacts. Keep the cell's bare wires apart all the time, and do not solder onto the cell itself.
 6. **Before you glue the pack's contacts, check with a meter that plus meets plus, and that the magnets attract.** Let this half find its place on the other one, and then glue it. Screw on the pack's cover.
-7. Put the pack's two tabs into the slots, and press the other end down until it clicks. The sensor beeps once.
+7. **Screw the case to a dry wall with all four screws**, with the cable hole downward: the two pan head screws behind the pack, and the two countersunk ones at the ends of the electronics' bay. See [where to put it](#fitting-it-to-the-geyser). Then screw on the lid.
+8. Put the pack's two tabs into the slots, and press the other end down until it clicks. The sensor beeps once.
 
 ## Fitting it to the geyser
 
@@ -171,7 +213,7 @@ First load the firmware and try everything on the table. Put the probe in a cup 
    The space below the probe in this picture is for the foam. It presses the probe to the pipe, whatever the pipe's size.
 3. **Strap it on** with the two large cable ties in their grooves. Pull them snug by hand, just until it does not turn. Do not use a tie gun or pliers, and do not use steel ties, which can pull much harder than the saddle was checked for. Let the cable leave downward.
 4. **Close the foam sleeve** over the saddle and the pipe, and tape it shut. Without it, the probe also feels the air of the room.
-5. **Mount the sensor in a dry place.** The case is not waterproof. Outside the bathroom is best, with a 3 m probe. Otherwise put it high up, far from the shower, and expect damp air to shorten its life. Turn it so that the cable leaves downward and hangs in a loop, and water drips off instead of running in.
+5. **Mount the sensor in a dry place.** The case is not waterproof. Outside the bathroom is best, with a 3 m probe. Otherwise put it high up, far from the shower, and expect damp air to shorten its life. Turn it so that the cable leaves downward and hangs in a loop, and water drips off instead of running in. Use all four wall screws.
 
 ## Setting it up
 
@@ -254,7 +296,7 @@ The sensor does not watch anything while the pack is out, and starts its count a
 
 This repository is meant as a starting point for a company that wants to develop it further.
 
-**Untested so far:** the printed fits and the latch, how closely the pipe follows the tank on real geysers, how long it stays hot after switching off, the first values of 45 °C and two hours, how the saddle, ties and foam age on a hot pipe, how hard a tie really pulls and how much of that lasts, the radio range from a bathroom, and the real battery life.
+**Untested so far:** the circuit board, the printed fits and the latch, how closely the pipe follows the tank on real geysers, how long it stays hot after switching off, the first values of 45 °C and two hours, how the saddle, ties and foam age on a hot pipe, how hard a tie really pulls and how much of that lasts, the radio range from a bathroom, and the real battery life.
 
 **What to improve**
 
@@ -262,7 +304,7 @@ This repository is meant as a starting point for a company that wants to develop
 - Tell on from off. A geyser that is on warms up again by itself every few hours, and one that is off only cools. Together with a second probe on the cold inlet, which shows when water is used, the curve could tell the two apart. A clip-on light sensor for the geyser's lamp is another way.
 - Learn each home's times, and estimate how many minutes the water still needs.
 - A sealed case (IP44 or better) for bathrooms, with a charging contact that stands damp air, and a moulded clip with a stainless spring in place of ties and foam.
-- One circuit board with a proper battery connector, a charger that watches the cell's temperature, and flame-retardant plastic.
+- One circuit board with its own certified radio module in place of the two bought boards, and with a charger that watches the cell's temperature. Our [circuit board](#circuit-board) is the step before that. Flame-retardant plastic for the case.
 - A secret key for each unit, set at the factory, encrypted reports and signed updates.
 
 **Standards and approvals to look at**
@@ -285,6 +327,7 @@ This list is a start and not legal advice. A test laboratory can say what applie
 | [`firmware/hot_water_sensor`](firmware/hot_water_sensor) | The program. `hot_water_sensor.ino` and `hot_water_logic.h` are about hot water. `sensor_node.h` and `sensor_link.h` are shared with other sensor products and come from the [receiver's repository](https://github.com/boodskap/lora-receiver) |
 | [`lorawan`](lorawan) | Payload formatter for The Things Stack and ChirpStack |
 | [`hardware`](hardware) | STL, 3MF and STEP files, and the source of the 3D model in `source` |
+| [`hardware/pcb`](hardware/pcb) | The circuit board: KiCad files, files for the board maker, and `board.py`, which placed the parts. You can change the board in KiCad without it |
 | [`docs`](docs) | Wiring diagram and pictures |
 | [`tests`](tests) | Checks that need no hardware: `tests/run.sh` |
 
