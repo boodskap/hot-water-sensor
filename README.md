@@ -292,6 +292,12 @@ The sensor does not watch anything while the pack is out, and starts its count a
 - **Privacy.** The readings tell when somebody is at home and bathes. Reports to the home receiver are signed, so they cannot be forged without your key, but they are not encrypted. LoRaWAN encrypts them.
 - **Radio rules.** The home link uses 865.4 MHz, in India's licence-exempt 865 to 868 MHz band. Other countries have other rules.
 
+## Packaging
+
+![The open box from above, with the hot water sensor and its parts in their thermocol pockets](docs/images/packaging_open.png)
+
+A snug cardboard box, 230 x 220 x 75 mm inside, with pockets cut from flat thermocol (EPS) sheets. [`packaging`](packaging) has the cutting files, full-size paper patterns and a packing guide, with notes on sending the battery. It is a design: nothing has been cut or drop-tested yet.
+
 ## To make this a product
 
 This repository is meant as a starting point for a company that wants to develop it further.
@@ -330,6 +336,7 @@ This list is a start and not legal advice. A test laboratory can say what applie
 | [`hardware/pcb`](hardware/pcb) | The circuit board: KiCad files, files for the board maker, and `board.py`, which placed the parts. You can change the board in KiCad without it |
 | [`docs`](docs) | Wiring diagram and pictures |
 | [`tests`](tests) | Checks that need no hardware: `tests/run.sh` |
+| [`packaging`](packaging) | Cardboard box and thermocol insert: cutting files, paper patterns and the packing guide |
 
 ## License
 
