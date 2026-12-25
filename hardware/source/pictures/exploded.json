@@ -1,0 +1,129 @@
+{
+ "model": "model.json",
+ "out": "docs/images",
+ "looks": {
+  "pack": "blue",
+  "radio": "xiao_radio",
+  "cell": "lipo",
+  "charger": "board",
+  "buzzer": "board",
+  "probe": "steel",
+  "pipe": "metal",
+  "strap_*": "cream",
+  "saddle": "orange"
+ },
+ "exploded": {
+  "rows": [
+   [
+    "lid",
+    "pack",
+    "strap_*"
+   ],
+   [
+    "cell",
+    "charger",
+    "pipe"
+   ],
+   [
+    "cover",
+    "radio",
+    "buzzer",
+    "probe"
+   ],
+   [
+    "case",
+    "saddle"
+   ]
+  ],
+  "shift": {
+   "strap_*": [
+    135,
+    60,
+    0
+   ],
+   "pipe": [
+    135,
+    60,
+    0
+   ],
+   "probe": [
+    135,
+    60,
+    0
+   ],
+   "saddle": [
+    135,
+    60,
+    0
+   ]
+  },
+  "gap": 9,
+  "view": [
+   0.3,
+   -0.93,
+   0.72
+  ],
+  "labels": {
+   "lid": [
+    "Lid",
+    "printed",
+    "l"
+   ],
+   "pack": [
+    "Battery pack",
+    "printed, snaps out",
+    "l"
+   ],
+   "charger": [
+    "USB-C charger board",
+    "TP4056",
+    "l"
+   ],
+   "cell": [
+    "LiPo battery",
+    "103450, 1800 mAh",
+    "l"
+   ],
+   "buzzer": [
+    "Buzzer board",
+    "3.3 to 5 V",
+    "l"
+   ],
+   "radio": [
+    "XIAO nRF52840 + LoRa",
+    "Wio-SX1262, 865 MHz",
+    "r"
+   ],
+   "cover": [
+    "Pack cover",
+    "printed",
+    "l"
+   ],
+   "case": [
+    "Case",
+    "printed",
+    "l"
+   ],
+   "strap_2": [
+    "Cable ties",
+    "heat-stabilised",
+    "r"
+   ],
+   "pipe": [
+    "Hot outlet pipe",
+    "yours, 15 to 28 mm",
+    "r"
+   ],
+   "probe": [
+    "DS18B20 probe",
+    "waterproof, steel tip",
+    "r"
+   ],
+   "saddle": [
+    "Pipe saddle",
+    "printed in ASA",
+    "r"
+   ]
+  }
+ }
+}

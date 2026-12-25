@@ -1,0 +1,247 @@
+{
+ "model": "placed.json",
+ "out": "docs/images",
+ "looks": {
+  "pack": "blue",
+  "radio": "xiao_radio",
+  "cell": "lipo",
+  "charger": "board",
+  "buzzer": "board",
+  "probe": "steel",
+  "pipe": "metal",
+  "strap_*": "cream",
+  "saddle": "orange"
+ },
+ "cutaway": {
+  "hide": [
+   "lid"
+  ],
+  "cut": [
+   "pipe",
+   "saddle",
+   "case",
+   "pack",
+   "cover",
+   "foam",
+   "hot water",
+   "pipe below"
+  ],
+  "plane": {
+   "axis": "y",
+   "at": 0,
+   "remove": "-"
+  },
+  "view": [
+   0.1,
+   -1,
+   0.14
+  ],
+  "scene": [
+   {
+    "name": "geyser",
+    "box": [
+     130,
+     60,
+     46
+    ],
+    "at": [
+     -22,
+     -14,
+     73
+    ],
+    "round": 0,
+    "look": "white"
+   },
+   {
+    "name": "back wall",
+    "box": [
+     270,
+     8,
+     185
+    ],
+    "at": [
+     45,
+     17.5,
+     3
+    ],
+    "look": "wall"
+   },
+   {
+    "name": "partition",
+    "box": [
+     10,
+     40,
+     185
+    ],
+    "at": [
+     66,
+     -6.5,
+     3
+    ],
+    "look": "brick",
+    "holes": [
+     {
+      "at": [
+       66,
+       0,
+       -76
+      ],
+      "radius": 3,
+      "axis": "x",
+      "length": 60
+     }
+    ]
+   },
+   {
+    "name": "hot water",
+    "cylinder": [
+     8.4,
+     139
+    ],
+    "at": [
+     0,
+     0,
+     -20
+    ],
+    "look": "#d98f84"
+   },
+   {
+    "name": "pipe below",
+    "cylinder": [
+     10.6,
+     30
+    ],
+    "at": [
+     0,
+     0,
+     -74.5
+    ],
+    "look": "metal",
+    "holes": [
+     {
+      "at": [
+       0,
+       0,
+       -74.5
+      ],
+      "radius": 8.5
+     }
+    ]
+   },
+   {
+    "name": "foam",
+    "box": [
+     2,
+     6,
+     46
+    ],
+    "at": [
+     17.7,
+     0,
+     -3
+    ],
+    "round": 0,
+    "look": "rubber"
+   },
+   {
+    "name": "cable",
+    "cylinder": [
+     1.9,
+     50
+    ],
+    "at": [
+     13.7,
+     0,
+     -52
+    ],
+    "axis": "z",
+    "look": "black"
+   },
+   {
+    "name": "cable_2",
+    "cylinder": [
+     1.9,
+     140.8
+    ],
+    "at": [
+     82.35,
+     0,
+     -76
+    ],
+    "axis": "x",
+    "look": "black"
+   },
+   {
+    "name": "cable_3",
+    "cylinder": [
+     1.9,
+     34
+    ],
+    "at": [
+     151,
+     0,
+     -61
+    ],
+    "axis": "z",
+    "look": "black"
+   }
+  ],
+  "labels": {
+   "geyser": [
+    "Geyser",
+    "stays closed",
+    "l"
+   ],
+   "pipe": [
+    "Hot outlet pipe",
+    "metal, 15 to 28 mm",
+    "l"
+   ],
+   "probe": [
+    "DS18B20 probe",
+    "feels the pipe's heat",
+    "l"
+   ],
+   "saddle": [
+    "Pipe saddle",
+    "holds the probe",
+    "l"
+   ],
+   "strap_2": [
+    "Cable ties",
+    "heat-stabilised",
+    "l"
+   ],
+   "cable": [
+    "Probe cable",
+    "3 m, hangs in a loop",
+    "l"
+   ],
+   "partition": [
+    "Bathroom wall",
+    "box on the dry side",
+    "r"
+   ],
+   "cell": [
+    "LiPo battery",
+    "1800 mAh",
+    "r"
+   ],
+   "pack": [
+    "Battery pack",
+    "snaps out to charge",
+    "r"
+   ],
+   "radio": [
+    "XIAO + LoRa radio",
+    "sends the readings",
+    "r"
+   ],
+   "buzzer": [
+    "Buzzer",
+    "beeps by itself",
+    "r"
+   ]
+  }
+ }
+}

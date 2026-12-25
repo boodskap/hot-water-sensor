@@ -38,6 +38,16 @@ flowchart LR
 > [!CAUTION]
 > This is a convenience and not a safety device. It can't tell whether water is safe to touch or too hot, and it does not notice a faulty thermostat. Always test the water before a bath, above all for children and older people. Keep using the switch, the thermostat and the safety valve as the geyser's maker says.
 
+## How it fits together
+
+![Cutaway of the hot water sensor in use: the saddle presses the probe to the hot outlet pipe below the geyser, and the box hangs on the dry side of the bathroom wall](docs/images/cutaway.png)
+
+The front of the box is cut away here, and so are the pipe and the saddle. The foam sleeve that goes over the saddle is left out, and distances are shortened.
+
+![Exploded view of the hot water sensor with every part named](docs/images/exploded.png)
+
+The pictures are drawn from the 3D model. Small details on the bought boards are simplified.
+
 ## Parts and cost
 
 About **₹2,500** for one sensor, before delivery. The electronics' prices were on Indian shops' pages in December 2026, and those marked "est." are our estimates. The home receiver is separate and costs about ₹3,100. One receiver serves all your sensors.
