@@ -99,6 +99,10 @@ These are computer simulations and not tests of a real part. A factor of 1 is th
 
 The foam is squeezed by about 1 mm, so bending this little should not take the probe off the pipe. The program had no measurements of polycarbonate this hot for this long and extrapolated them. In its worst case about half of these factors are left, which is below our aim for the 15 mm pipe. It does not cover steam, chemicals or a bad print. The same shape in ASA only reached 0.5 to 1, so do not swap the plastic.
 
+### Strength of the battery pack's latch
+
+Also simulated and not tested on a print: PETG at 40 °C, with the same aim of at least 2. The weakest place has a factor of 2.4 when the pack is pulled with 20 N, about 2 kg, and 2.1 when a thumb presses the latch. A poor print can break at such a pull, so press the latch to take the pack out and do not tear at it. Falls and wear are not covered.
+
 ## Wiring
 
 **Cut one pin first.** By Seeed's own board files, the radio board has a 10 kΩ resistor from D0 to 3V3 and a small button from D0 to GND. The probe also works with them, but pressing that button cuts off its reading.
