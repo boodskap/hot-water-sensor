@@ -57,7 +57,7 @@ About **₹2,680** for one sensor wired by hand, before delivery. The electronic
 | Seeed XIAO nRF52840 with Wio-SX1262 radio and antenna, sold as a kit ([Robocraze](https://robocraze.com/products/seeed-studio-xiao-nrf52840-module-wio-sx1262-kit-for-meshtastic)) | 1,519 |
 | DS18B20 steel probe, 1 m cable ([Robocraze](https://robocraze.com/products/ds18b20-waterproof-digital-thermometer-sensor-probe)). To reach out of the bathroom, take the one with [3 m](https://robocraze.com/products/ds18b20-digital-temperature-sensor-probe-with-3m-waterproof-cable-7semi) for ₹305 | 64 |
 | Active buzzer board, 3.3 to 5 V ([Robocraze](https://robocraze.com/products/active-buzzer-module)) | 25 |
-| LiPo cell 103450, 3.7 V 1800 mAh, with protection board ([Probots](https://probots.co.in/3-7v-1800mah-lipo-battery-103450-open-ended.html)) | 339 |
+| LiPo cell 103450, 3.7 V 1800 mAh, with protection board, at most 50.5 mm long over everything ([Probots](https://probots.co.in/3-7v-1800mah-lipo-battery-103450-open-ended.html)) | 339 |
 | TP4056 charger board, USB-C, with protection: B+, B−, OUT+ and OUT− pads ([Robocraze](https://robocraze.com/products/tp4056-battery-charger-c-type-module-with-protection-1)). Or our own [board with a temperature sensor](https://github.com/boodskap/lora-receiver/tree/main/hardware/battery-pack-pcb), which stops charging when the cell is too hot or cold. Nobody has made or tested that one yet | 18 |
 | Magnetic spring contact pair, 2-pin ([Probots](https://probots.co.in/2p-magnetic-spring-loaded-pogo-pin-male-female-connector-socket-2-54-mm-pitch-dip.html)) | 149 |
 | Resistor 4.7 kΩ | 2 (est.) |
@@ -67,6 +67,8 @@ About **₹2,680** for one sensor wired by hand, before delivery. The electronic
 | About 21 g of polycarbonate (PC) for the saddle, at about ₹7,400 for a 1 kg spool ([Tanotis](https://www.tanotis.com/products/polymaker-1-75mm-polylite-pc-filament-1kg-transparent)). For a single saddle, a printing service costs less than a spool | 155 (est.) |
 | 2 cable ties 4.8 × 200 mm, heat-stabilised nylon; EPDM foam strip 3 × 6 mm, as for sealing doors; 15 cm of foam pipe sleeve | 100 (est.) |
 | Wire, heat-shrink tube, mounting tape, small cable ties, epoxy | 170 (est.) |
+
+> **The battery cell's length:** ask the shop for it or measure it before you buy several: many are 51 to 54 mm and do not fit. Never press, bend or fold a cell to make it fit. If yours is longer, take type 103048 (48 x 30 x 10 mm, about 1500 mAh) or 103040 (40 x 30 x 10 mm, 1200 mAh), also with a protection board. The battery then lasts about a sixth or a third less.
 
 ## Printing
 
