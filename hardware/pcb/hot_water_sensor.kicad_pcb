@@ -4175,20 +4175,8 @@
 			(justify mirror)
 		)
 	)
-	(gr_text "PROTOTYPE, NOT TESTED"
-		(at 140.1 54.8 0)
-		(layer "B.SilkS")
-		(uuid "10bdebee-9bdf-4630-97ce-61d11816fff6")
-		(effects
-			(font
-				(size 1 1)
-				(thickness 0.15)
-			)
-			(justify mirror)
-		)
-	)
 	(gr_text "github.com/boodskap"
-		(at 140.1 56.699999 0)
+		(at 140.1 54.8 0)
 		(layer "B.SilkS")
 		(uuid "ce68829d-ed28-4c88-9e7b-50e611c49d10")
 		(effects
