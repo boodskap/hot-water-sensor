@@ -10,6 +10,10 @@ Nothing connects to the geyser's wiring, no water pipe is opened, and the geyser
 
 The case is 83 × 75 × 24 mm, and the saddle 66 × 24 × 16 mm. The probe's cable is not drawn.
 
+![Top and bottom of the circuit board](docs/images/pcb.png)
+
+![The board with the radio boards on it](docs/images/pcb_assembled.png)
+
 > [!IMPORTANT]
 > This is a proof of concept. The program compiles and its logic is tested on a computer, but nothing has been printed, wired or run on a real geyser yet. Have someone qualified check the design and the wiring before you use it. What a company would have to add is [listed below](#to-make-this-a-product).
 
@@ -130,9 +134,7 @@ The radio board uses D1 to D5 and D8 to D10, so leave those free. D7 is free too
 
 ## Circuit board
 
-![Top and bottom of the circuit board](docs/images/pcb.png)
-
-![The board with the radio boards on it](docs/images/pcb_assembled.png)
+The pictures of the board are [at the top of this page](#hot-water-sensor).
 
 The board replaces the wiring above. The radio boards are the same bought ones, and the program does not change. No pin has to be cut either, because D0 is not joined to the radio board here.
 
